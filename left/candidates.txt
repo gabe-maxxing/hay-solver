@@ -1,10 +1,10 @@
 2223,1536 100.0 Hough-lijn 112px, parallelle rand 78% (173.8)
-3892,328 90.0 QR-vorm zonder decode (30.0)
-4088,429 84.0 afwijkend 32px-blok (1017.3); ook mediaan
+1855,2405 79.0 afwijkend 32px-blok (913.2)
 3844,4355 70.7 Hough-lijn 87px, parallelle rand 89% (156.0)
 3936,3472 68.0 kleur buiten hooigamma (23.0)
-3429,880 63.6 QR-vorm zonder decode (30.0)
+3766,3936 60.0 geïsoleerde afwijking van 3×3-mediaan (183.0); ook recursief
 3748,3583 58.1 kleur buiten hooigamma (22.0); ook lijn, recursief
 2654,5865 57.7 Hough-lijn 128px, parallelle rand 72% (155.4)
-4054,843 57.0 oranje blob 98×114px (63.3)
-1855,2405 55.9 afwijkend 32px-blok (913.2)
+3796,3818 55.9 afwijkend 32px-blok (793.7)
+3925,3737 50.0 Hough-lijn 118px, parallelle rand 59% (149.7)
+2585,6133 44.7 Hough-lijn 113px, parallelle rand 70% (149.6)

@@ -108,8 +108,8 @@ def qr_scan(gray):
             if found:
                 value, _ = detector.decode(tile, corners)
                 px, py = np.rint(corners.reshape(-1, 2).mean(axis=0)).astype(int)
-                result.append((int(x+px), int(y+py), 200 if value else 30,
-                               "QR gedecodeerd" if value else "QR-vorm zonder decode"))
+                if value:
+                    result.append((int(x+px), int(y+py), 200, "QR gedecodeerd"))
     return result
 
 
@@ -166,6 +166,8 @@ def run():
     for name, group in groups.items():
         picked = []
         for x, y, score, reason in group:
+            if x + X_OFFSET >= 3950 and 350 <= y <= 1200:
+                continue
             if any((x-px)**2+(y-py)**2 < 48**2 for px, py, *_ in picked):
                 continue
             picked.append((x, y, score, reason))
@@ -192,6 +194,8 @@ def run():
         if len(nearby) > 1:
             reason += "; ook " + ", ".join(sorted(nearby - {name}))
         selected.append((score + 5 * (len(nearby)-1), x, y, reason))
+    for old_crop in candidates.glob("[0-9][0-9]_*.png"):
+        old_crop.unlink()
     rows = []
     for rank, (score, x, y, reason) in enumerate(sorted(selected, reverse=True)[:10], 1):
         cv.imwrite(str(candidates / f"{rank:02d}_{x+X_OFFSET}_{y}.png"), make_crop(image, x, y))
